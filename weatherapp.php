@@ -1,4 +1,11 @@
  <?php 
+ session_start(); 
+
+ if(!isset($_SESSION["access_admin_page"]) || $_SESSION["access_admin_page"] != true)
+    {
+          echo "you are not allowed to access this page <a href='login.html'>Please login</a>";
+        exit;
+    } 
 $location = $_GET["location"] ?? "kigali"; 
 $url="https://api.weatherapi.com/v1/current.json?key=26d14a2e275744a1a08193244261303&q=".$location."&aqi=no";
 $response =file_get_contents($url);  
@@ -17,6 +24,18 @@ $data =json_decode($response, true);
         text-align: center;
 
     }
+    .logout-link {
+  color: #fff;
+  background-color: #2d8cf0 ;
+  padding: 8px 14px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.logout-link:hover {
+  background-color: #2d8cf0 ;
+}
     </style>
  </head>
  <body>
@@ -79,6 +98,7 @@ $data =json_decode($response, true);
         </div>
 
     </div>
+    <a href="logout.php" class="logout-link">Logout</a>
 </div>
  </body>
  </html>
